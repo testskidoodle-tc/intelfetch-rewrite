@@ -1,5 +1,9 @@
 {
-  "steamApiKey": "",
-  "hibpApiKey": "",
-  "emailRepKey": ""
+  "UserAgent": "IntelFetch-Rewrite/1.0 (OSINT; PowerShell)",
+  "RequestTimeoutSeconds": 30,
+  "ApiKeys": {
+    "VirusTotal": "",
+    "Shodan": "",
+    "HaveIBeenPwned": ""
+  }
 }

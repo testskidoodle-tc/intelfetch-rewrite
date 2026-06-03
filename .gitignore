@@ -1,3 +1,14 @@
+# Secrets and local config
 config.json
+*.local.json
+
+# PowerShell
 *.log
+
+# OS
 .DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/

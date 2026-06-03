@@ -1,43 +1,70 @@
 # IntelFetch Rewrite
 
-Menu-driven **legal OSINT** toolkit for **PowerShell**. Clean terminal UI with nested menus — email, username, gaming IDs, Discord snowflakes, and name search.
+PowerShell OSINT toolkit — a local, open-source rewrite inspired by recon workflows (DNS, certificates, IP context, email hints, HTTP metadata, archives, and username probes). Runs entirely in PowerShell on Windows.
 
-## Run
+**Not affiliated with [IntelFetch](https://intelfetch.net/)** (the commercial breach/OSINT platform). This project uses free public sources and your machine's resolver; it does not access paid breach or stealer-log databases.
+
+## Requirements
+
+- Windows PowerShell 5.1+ or PowerShell 7+
+- Outbound HTTPS (crt.sh, ip-api.com, archive.org, target sites for username checks)
+
+## Quick start
 
 ```powershell
-cd C:\Users\ethan\Projects\intelfetch-rewrite
+git clone https://github.com/testskidoodle-tc/intelfetch-rewrite.git
+cd intelfetch-rewrite
 .\IntelFetch.ps1
 ```
 
-Requires **PowerShell 5.1+** (Windows PowerShell or PowerShell 7).
+Or import as a module:
 
-## Menus
+```powershell
+Import-Module .\IntelFetch.psd1
+Invoke-IntelFetch
+```
 
-| Key | Module | Data sources |
-|-----|--------|----------------|
-| 1 | Email | Gravatar, EmailRep, DNS MX, HIBP (optional key) |
-| 2 | Username | GitHub API, Reddit API, public profile URL checks |
-| 3 | Full name | DuckDuckGo search link (no gray-market brokers) |
-| 4 | Gaming | Steam API, Mojang, Roblox |
-| 5 | Discord | Snowflake → account creation time (no profile API) |
-| 6 | Settings | `config.json` API keys |
+### One-shot CLI
 
-## Optional API keys
+```powershell
+.\IntelFetch.ps1 -Domain example.com
+.\IntelFetch.ps1 -Ip 8.8.8.8
+.\IntelFetch.ps1 -Email user@example.com
+```
 
-Copy `config.example.json` to `config.json`:
+## Commands
 
-- **steamApiKey** — [Steam Web API](https://steamcommunity.com/dev/apikey) (free)
-- **hibpApiKey** — [Have I Been Pwned](https://haveibeenpwned.com/API/Key) (free tier)
-- **emailRepKey** — [EmailRep](https://emailrep.io/) if you hit unauthenticated limits
+| Command | Description |
+|---------|-------------|
+| `Invoke-IntelFetch` | Interactive menu |
+| `Search-Dns` | Local DNS (A, AAAA, MX, NS, TXT, CNAME, …) |
+| `Search-Ip` | IP geolocation via ip-api.com |
+| `Search-CrtSh` | Subdomains from certificate transparency |
+| `Search-Email` | Format check, MX, disposable-domain heuristic |
+| `Search-Http` | Response headers and security header snapshot |
+| `Search-Wayback` | Internet Archive availability |
+| `Search-Username` | HTTP probe of common profile URLs |
 
-GitHub, Reddit, Mojang, Roblox, Gravatar, and profile probes work **without keys**.
+Examples:
 
-## Legal use
+```powershell
+Search-Dns -Domain example.com
+Search-Ip -Address 1.1.1.1
+Search-CrtSh -Domain example.com | Select-Object -First 20
+Search-Email -Email user@example.com
+Search-Http -Target https://example.com
+Search-Wayback -Url https://example.com
+Search-Username -Username johndoe -Sites GitHub, Reddit
+```
 
-Use only on targets you are **authorized** to investigate, for **lawful** purposes. This project queries **public** endpoints only — no credential stuffing, no bypassing access controls, no harassment.
+## Configuration
 
-Discord has **no** public username lookup API; module 5 only decodes **snowflake IDs** you already possess.
+Copy `config.example.json` to `config.json` to set timeouts, user-agent, and optional API key placeholders (VirusTotal, Shodan, HIBP) for future modules.
+
+## Legal and ethics
+
+Use only on systems and identities you own or are **explicitly authorized** to investigate. Respect site terms of service and rate limits. The authors provide this tool for defensive security and research; misuse is your responsibility.
 
 ## License
 
-MIT
+MIT — see [LICENSE](LICENSE).
